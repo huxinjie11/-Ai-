@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>my_font_16</title><style>
+:root{--ink:#23323f;--mut:#6b7c8a;--line:#e3e8ee;--accent:#0e8080;}
+*{box-sizing:border-box;}
+body{margin:0;background:#eef1f5;color:var(--ink);
+ font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;line-height:1.65;}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 26px 60px;}
+header.top{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;box-shadow:0 2px 10px rgba(20,40,60,.05);}
+h1{margin:0 0 6px;font-size:23px;word-break:break-all;}
+.path{color:var(--mut);font-size:13px;font-family:Consolas,monospace;word-break:break-all;}
+.badges{margin:12px 0 4px;display:flex;gap:10px;flex-wrap:wrap;}
+.badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700;color:#fff;}
+.badge.c{background:#2f6f9f;} .badge.h{background:#7a5aa6;}
+.badge.rel{background:#5a8f6b;}
+.role{margin-top:12px;background:#f3f8f8;border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0;font-size:14px;}
+.overview{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:18px 0;}
+.overview a{color:#1d5f7a;text-decoration:none;font-size:14px;margin-right:20px;}
+.overview a:hover{text-decoration:underline;}
+.toc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:16px 0;}
+.toc b{font-size:14px;} .toc ol{margin:8px 0 0;padding-left:22px;}
+.toc a{color:#1d5f7a;text-decoration:none;font-size:14px;} .toc a:hover{text-decoration:underline;}
+.part{border-top:3px dashed var(--line);margin-top:30px;padding-top:6px;}
+.part-head{margin:18px 0 10px;padding:13px 18px;border-radius:10px;background:#243441;color:#fff;font-size:16px;font-weight:700;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.part-head .fname{font-family:Consolas,monospace;}
+.part-head .ptag{font-size:12.5px;font-weight:400;color:#cdd8e0;}
+.part-head .badge{margin:0;}
+section.block{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:16px 0;box-shadow:0 1px 6px rgba(20,40,60,.04);}
+section.block h3{margin:0 0 2px;font-size:16px;}
+.meta{color:var(--mut);font-size:12px;font-family:Consolas,monospace;margin-bottom:10px;}
+table.code{border-collapse:collapse;width:100%;background:#f7f9fb;border:1px solid var(--line);border-radius:8px;overflow:hidden;}
+table.code td{padding:0 10px;font-family:Consolas,"Courier New",monospace;font-size:13px;white-space:pre-wrap;word-break:break-word;}
+td.ln{text-align:right;color:#9aa7b2;user-select:none;background:#eef2f6;border-right:1px solid var(--line);width:52px;vertical-align:top;}
+td.cd{color:#243441;}
+.note{margin-top:12px;background:#fff8e6;border:1px solid #ecd9a0;border-left:4px solid #d6b656;border-radius:0 8px 8px 0;padding:10px 14px;font-size:14px;}
+.note code{background:#eef2f5;padding:1px 6px;border-radius:5px;font-family:Consolas,monospace;font-size:12.5px;}
+.custom{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0;}
+.custom code{background:#eef2f5;padding:1px 6px;border-radius:5px;font-family:Consolas,monospace;}
+footer{color:var(--mut);font-size:12px;text-align:center;margin-top:26px;}
+</style></head><body><div class="wrap"><header class="top"><h1>my_font_16</h1><div class="path">包含文件：my_font_16.c</div><div class="badges"><span class="badge rel">main</span> <span class="badge c">仅 .c（无对应头文件）</span></div></header><div class="overview"><b>本页阅读顺序</b><div style="margin-top:6px"><a href="#part-c">查看 .c 实现</a></div></div><div class="part"><div class="part-head" id="part-c"><span class="badge c">.c</span><span class="fname">my_font_16.c</span><span class="ptag">源文件 · 功能实现</span></div><div class="role">本文件是<b>由 lv_font_conv 工具从黑体 simhei.ttf 生成的 16 像素、1bpp 字库</b>，包含 7500+ 个字符的点阵数据。它是纯数据文件、没有可执行逻辑，因此本页只做结构说明，不逐行展开数组。</div><div class="custom"><h3>为什么不逐行解析</h3><p>本文件约 5 万行，绝大多数字节是“字形点阵”和“映射表”，属于<b>静态数据而非程序逻辑</b>，逐行阅读没有意义。理解它只需看懂下面 4 个数据结构各自的职责和它们的行号。</p><h3>整体生成方式（见文件头第 2–5 行）</h3><p>由命令行工具 <code>lv_font_conv</code> 生成：源字体 <code>simhei.ttf</code>，字号 16，<code>bpp=1</code>（每像素 1 位，非黑即白），输出 LVGL 格式。<code>--symbols</code> 列出了收录的全部字符（ASCII、标点、汉字、日文、符号等）。</p><h3>四大组成部分（带行号）</h3><ol><li><b>glyph_bitmap[]（第 24 行起，约到第 43169 行）</b>：所有字符的<b>点阵数据</b>。1bpp 下每个 bit 表示一个像素（1 亮/0 灭），多个字符的点阵连续存放，靠后面的描述表定位。</li><li><b>glyph_dsc[]（第 43170 行）</b>：<b>字形描述表</b>，每项记录该字形在 bitmap 中的偏移、宽高、步进等，相当于点阵数据的“目录索引”。</li><li><b>cmaps[]（第 51708 行）</b>：<b>Unicode 码点 → 字形 ID 的映射表</b>，按码点区间分段。连续区间用 FORMAT0，稀疏区间用 unicode_list 只收录实际存在的字符，避免为大量空码点浪费空间。</li><li><b>lv_font_t my_font_16（第 51966/51968 行）</b>：最终对外的<b>字体对象</b>，把上面三部分组装起来，LVGL 控件通过它找到字形。</li></ol><h3>它怎么被使用</h3><p>在 <code>ui_main.c</code> 第 8 行用 <code>LV_FONT_DECLARE(my_font_16)</code> 声明，再通过 <code>lv_obj_set_style_text_font(控件, &amp;my_font_16, 0)</code> 绑定到标题和字幕，界面上的中文才能正确显示。</p><h3>关键概念</h3><p><b>1bpp</b> 决定了字库没有抗锯齿灰阶（边缘是硬的），但最省空间；若要平滑边缘可改用更高 bpp，文件体积会成倍增大。这是嵌入式下“显示效果 vs Flash 占用”的典型取舍。</p></div></div><footer>由 esp32_xiaozhi 代码解析自动生成 · 行号与源文件一致</footer></div></body></html>

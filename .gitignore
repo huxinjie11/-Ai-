@@ -1,0 +1,51 @@
+# ===== 构建产物 =====
+build/
+*.elf
+*.map
+*.bin
+*.a
+*.o
+*.d
+
+# ===== ESP-IDF 依赖与托管组件 =====
+managed_components/
+dependencies.lock
+sdkconfig
+sdkconfig.old
+
+# ===== Python 环境 =====
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# ===== 密钥与本地配置 =====
+.env
+.env.local
+.env.*.local
+!.env.example
+firmware/esp32_board/main/wifi_credentials.h
+!firmware/esp32_board/main/wifi_credentials.h.example
+
+# ===== 模型与音频权重（体积过大，按需单独下载）=====
+models/
+*.pt
+*.onnx
+*.gguf
+*.pth
+*.safetensors
+
+# ===== 临时脚本与编辑器中间文件 =====
+tmp_*.py
+*.dtmp
+*.swp
+
+# ===== 编辑器与系统 =====
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+~$*

@@ -1,0 +1,209 @@
+<mxfile host="app.diagrams.net" modified="2026-11-11T00:00:00.000Z" agent="doubao" version="24.0.0" type="device">
+  <diagram id="ai-xiaozhi-flow" name="AI小智端到端流程">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1680" pageHeight="1340" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- 标题 -->
+        <mxCell id="title" value="AI 小智端到端实现流程图（ESP32 板端固件 + Python WebSocket 服务端）" style="text;html=1;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#1F3864;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1600" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- ================= 第一区：启动与连接握手 ================= -->
+        <mxCell id="c1" value="① 上电启动与连接握手" style="rounded=1;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFF8E8;strokeColor=#D6B656;fontSize=15;fontStyle=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="70" width="1600" height="280" as="geometry" />
+        </mxCell>
+        <mxCell id="lb1" value="ESP32 板端（esp32_board）" style="rounded=1;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#E8F1FB;strokeColor=#6C8EBF;fontSize=13;fontStyle=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="60" y="105" width="440" height="225" as="geometry" />
+        </mxCell>
+        <mxCell id="ln1" value="WebSocket 网络" style="rounded=1;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FCEEE0;strokeColor=#D79B00;fontSize=13;fontStyle=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="540" y="105" width="240" height="225" as="geometry" />
+        </mxCell>
+        <mxCell id="ls1" value="Python 服务端（xiaozhi_mini）" style="rounded=1;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#E8F5EC;strokeColor=#82B366;fontSize=13;fontStyle=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="840" y="105" width="780" height="225" as="geometry" />
+        </mxCell>
+
+        <!-- 板端启动节点 -->
+        <mxCell id="s1" value="&lt;b&gt;app_main() 上电初始化&lt;/b&gt;&lt;br&gt;NVS Flash → board_init（XL9555·LCD·按键·LED）&lt;br&gt;创建 LVGL 任务 · 音频外设（喇叭+PDM 麦 16k）&lt;br&gt;TTS 环形缓冲(128k) · 挂载 SPIFFS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6C8EBF;fontSize=12;align=left;spacingLeft=10;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="80" y="140" width="400" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" value="&lt;b&gt;xiaozhi_init()&lt;/b&gt;：注册回调 · MAC 生成 device_id · 板端 MCP 工具表&lt;br&gt;→ WiFi 连上（on_wifi_state）→ &lt;b&gt;xiaozhi_start()&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6C8EBF;fontSize=12;align=left;spacingLeft=10;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="80" y="240" width="400" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- 网络启动节点 -->
+        <mxCell id="n0" value="&lt;b&gt;建立 WebSocket 长连接&lt;/b&gt;&lt;br&gt;ws://ip:8000/xiaozhi/v1/" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D79B00;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="560" y="150" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="&lt;b&gt;发送 hello 握手&lt;/b&gt;&lt;br&gt;audio_params（opus/16k/1ch/60ms）&lt;br&gt;features.mcp = true" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D79B00;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="560" y="235" width="200" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- 服务端启动节点 -->
+        <mxCell id="p1" value="&lt;b&gt;WebSocketServer._handle_connection&lt;/b&gt;&lt;br&gt;提取 device_id → 可选 Bearer 鉴权" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82B366;fontSize=12;align=left;spacingLeft=10;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="860" y="140" width="360" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p2" value="&lt;b&gt;创建 ConnectionHandler&lt;/b&gt;&lt;br&gt;每连接一套 ASR / LLM / TTS / VAD / MCP 实例" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82B366;fontSize=12;align=left;spacingLeft=10;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="140" width="360" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p3" value="&lt;b&gt;_handle_hello&lt;/b&gt;：回 hello（分配 session_id）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82B366;fontSize=12;align=left;spacingLeft=10;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="860" y="240" width="360" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="p4" value="&lt;b&gt;后台 MCP 握手&lt;/b&gt;：initialize → tools/list&lt;br&gt;拿到 led_control · get_device_status" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82B366;fontSize=12;align=left;spacingLeft=10;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="240" width="360" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- 启动区连线 -->
+        <mxCell id="a1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#6C8EBF;endArrow=block;" edge="1" parent="1" source="s1" target="s2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#D79B00;endArrow=block;" edge="1" parent="1" source="n0" target="n2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#82B366;endArrow=block;" edge="1" parent="1" source="p1" target="p2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#82B366;endArrow=block;" edge="1" parent="1" source="p1" target="p3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#82B366;endArrow=block;" edge="1" parent="1" source="p2" target="p4"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#82B366;endArrow=block;" edge="1" parent="1" source="p3" target="p4"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a7" value="发起连接" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#444444;endArrow=block;fontSize=11;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="s2" target="n2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a8" value="hello" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#444444;endArrow=block;fontSize=11;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="n2" target="p3"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- ================= 第二区：运行期对话闭环 ================= -->
+        <mxCell id="c2" value="② 运行期对话闭环（服务端四态状态机驱动；设备＝非播报期上行、播报期闭嘴的全双工管道）" style="rounded=1;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#F5F7FA;strokeColor=#6C8EBF;fontSize=15;fontStyle=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="380" width="1600" height="930" as="geometry" />
+        </mxCell>
+        <mxCell id="lb2" value="ESP32 板端" style="rounded=1;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#E8F1FB;strokeColor=#6C8EBF;fontSize=13;fontStyle=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="60" y="420" width="440" height="870" as="geometry" />
+        </mxCell>
+        <mxCell id="ln2" value="WebSocket 网络" style="rounded=1;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FCEEE0;strokeColor=#D79B00;fontSize=13;fontStyle=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="540" y="420" width="240" height="870" as="geometry" />
+        </mxCell>
+        <mxCell id="ls2" value="Python 服务端（ConnectionHandler 状态机）" style="rounded=1;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#E8F5EC;strokeColor=#82B366;fontSize=13;fontStyle=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="840" y="420" width="780" height="870" as="geometry" />
+        </mxCell>
+
+        <!-- 板端运行节点 -->
+        <mxCell id="b0" value="&lt;b&gt;audio_pump_task 音频泵（常驻·绑核1）&lt;/b&gt;&lt;br&gt;循环 audio_read 读 mic 60ms 帧&lt;br&gt;查 tts_active（播报状态）与按键状态" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6C8EBF;fontSize=12;align=left;spacingLeft=10;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="80" y="450" width="400" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="b2" value="&lt;b&gt;分支·非播报期（上行闸门开）&lt;/b&gt;&lt;br&gt;xiaozhi_send_audio 上行 16k PCM 帧" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6C8EBF;fontSize=12;align=left;spacingLeft=10;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="80" y="560" width="400" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="b1" value="&lt;b&gt;分支·播报中按键（上升沿）＝打断&lt;/b&gt;&lt;br&gt;tts_ringbuf_flush 立即静音 + xiaozhi_send_abort" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8E0E0;strokeColor=#B85C5C;fontSize=12;align=left;spacingLeft=10;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="80" y="650" width="400" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="b3" value="&lt;b&gt;分支·播报期（闸门关）&lt;/b&gt;：帧丢弃，不传喇叭回声" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0F0F0;strokeColor=#999999;fontSize=12;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="80" y="735" width="400" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="b4" value="&lt;b&gt;speaker_task 播放任务&lt;/b&gt;&lt;br&gt;TTS 环形缓冲 → audio_write → 喇叭" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6C8EBF;fontSize=12;align=left;spacingLeft=10;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="80" y="800" width="400" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="b5" value="&lt;b&gt;lvgl_task 界面任务&lt;/b&gt;&lt;br&gt;笑脸表情动画 + 字幕（sentence 文本/状态）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6C8EBF;fontSize=12;align=left;spacingLeft=10;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="80" y="915" width="400" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="b6" value="&lt;b&gt;板端 MCP Server 工具表（mcp_server.c）&lt;/b&gt;&lt;br&gt;self.led_control：on/off/breath → led_set / led_breath&lt;br&gt;self.get_device_status：运行时长（esp_timer）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6C8EBF;fontSize=12;align=left;spacingLeft=10;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="80" y="1000" width="400" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- 网络运行节点 -->
+        <mxCell id="w1" value="&lt;b&gt;上行&lt;/b&gt;&lt;br&gt;二进制 PCM 音频帧（非播报期持续）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D79B00;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="560" y="560" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="w2" value="&lt;b&gt;上行&lt;/b&gt;&lt;br&gt;{type:abort} 按键打断" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8E0E0;strokeColor=#B85C5C;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="560" y="655" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="w3" value="&lt;b&gt;下行&lt;/b&gt;&lt;br&gt;tts 信令（start/stop/sentence_start）&lt;br&gt;+ 二进制 PCM 帧" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D79B00;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="560" y="800" width="200" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="w4" value="&lt;b&gt;MCP 双向（JSON-RPC 信封）&lt;/b&gt;&lt;br&gt;tools/call 请求（服务端→板端）&lt;br&gt;result 应答（板端→服务端）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D79B00;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="560" y="1000" width="200" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- 服务端四态 -->
+        <mxCell id="tS" value="&lt;b&gt;SLEEP 休眠（初始态）&lt;/b&gt;&lt;br&gt;VAD 切人声段（尾静音500ms/上限15s）&lt;br&gt;→ ASR → 文本含“小智”则唤醒" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0E0E0;strokeColor=#999999;fontSize=12;align=left;spacingLeft=10;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="860" y="450" width="300" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="tP" value="&lt;b&gt;PLAYING 播报&lt;/b&gt;&lt;br&gt;发 tts start（设备关上行）&lt;br&gt;producer 合成 / consumer 按节拍发帧&lt;br&gt;播完发 tts stop" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=12;align=left;spacingLeft=10;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="860" y="600" width="300" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="tC" value="&lt;b&gt;COLLECT 对话&lt;/b&gt;&lt;br&gt;缓冲 + 判停（静音300ms）&lt;br&gt;→ ASR → LLM → TTS 回复&lt;br&gt;静音 10s → 播挽留语" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=12;align=left;spacingLeft=10;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="860" y="770" width="300" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="tG" value="&lt;b&gt;GRACE 挽留应答窗（2s）&lt;/b&gt;&lt;br&gt;无声 / 确认词（好的·再见）→ 休眠&lt;br&gt;有效语音 → 继续对话" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=12;align=left;spacingLeft=10;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="860" y="950" width="300" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- 引擎容器与节点 -->
+        <mxCell id="ec" value="五大引擎（每连接一套实例）" style="rounded=1;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#EAF7F7;strokeColor=#0E8080;fontSize=13;fontStyle=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="450" width="410" height="670" as="geometry" />
+        </mxCell>
+        <mxCell id="eV" value="&lt;b&gt;SileroVAD&lt;/b&gt;：32ms 分帧，双阈值迟滞（0.5/0.2），只判“有没有人声”" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D0F0F0;strokeColor=#0E8080;fontSize=12;align=left;spacingLeft=10;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="485" width="370" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="eA" value="&lt;b&gt;ASR&lt;/b&gt;：PCM → 文本&lt;br&gt;本地 FunASR(SenseVoice) 或 线上 Whisper" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D0F0F0;strokeColor=#0E8080;fontSize=12;align=left;spacingLeft=10;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="585" width="370" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="eL" value="&lt;b&gt;LLM&lt;/b&gt;：OpenAI 兼容流式对话（多轮历史）&lt;br&gt;支持 function-calling 工具循环（最多 3 轮）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D0F0F0;strokeColor=#0E8080;fontSize=12;align=left;spacingLeft=10;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="685" width="370" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="eT" value="&lt;b&gt;TTS&lt;/b&gt;：edge-tts 或 CosyVoice&lt;br&gt;文本 → 16k PCM 帧，流式分句" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D0F0F0;strokeColor=#0E8080;fontSize=12;align=left;spacingLeft=10;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="795" width="370" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="eM" value="&lt;b&gt;DeviceMCP（MCP Client）&lt;/b&gt;&lt;br&gt;把工具调用转 JSON-RPC，经 WS 发板端&lt;br&gt;并按 id 等待结果（超时 5s）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D0F0F0;strokeColor=#0E8080;fontSize=12;align=left;spacingLeft=10;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="905" width="370" height="145" as="geometry" />
+        </mxCell>
+
+        <!-- 状态机内部边 -->
+        <mxCell id="f1" value="ASR 含“小智”，播欢迎语" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;endArrow=block;fontSize=11;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="tS" target="tP"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f2" value="播完回对话" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#6C8EBF;endArrow=block;fontSize=11;exitX=0.15;exitY=1;entryX=0.15;entryY=0;" edge="1" parent="1" source="tP" target="tC"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f3" value="判停→ASR→LLM→TTS 回复" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#82B366;endArrow=block;fontSize=11;exitX=0.85;exitY=0;entryX=0.85;entryY=1;" edge="1" parent="1" source="tC" target="tP"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f4" value="挽留语播完" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#9673A6;endArrow=block;fontSize=11;exitX=1;exitY=0.7;entryX=1;entryY=0.5;" edge="1" parent="1" source="tP" target="tG">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1175" y="691" />
+              <mxPoint x="1175" y="1010" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f5" value="2s 无声 / 确认退出 → 休眠" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#999999;endArrow=block;fontSize=11;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="tG" target="tS">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="850" y="1010" />
+              <mxPoint x="850" y="505" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f6" value="有效语音继续" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#82B366;endArrow=block;fontSize=11;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="tG" target="tC"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- 跨泳道边（运行区） -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#6C8EBF;endArrow=block;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="b2" target="w1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" value="上行 PCM 帧" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#6C8EBF;endArrow=block;fontSize=11;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="w1" target="tC">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="800" y="595" />
+              <mxPoint x="800" y="835" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#B85C5C;endArrow=block;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="b1" target="w2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" value="abort：取消流水线→回对话" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#B85C5C;endArrow=block;fontSize=11;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="w2" target="tP"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" value="tts 信令 + PCM" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#6C8EBF;endArrow=block;fontSize=11;exitX=0;exitY=0.77;entryX=1;entryY=0.5;" edge="1" parent="1" source="tP" target="w3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="820" y="700" />
+              <mxPoint x="820" y="850" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="PCM 播放" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#6C8EBF;endArrow=block;fontSize=11;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="w3" target="b4"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#D79B00;endArrow=block;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="b6" target="w4"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e8" value="MCP JSON-RPC（tools/call 与 result 双向）" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0E8080;endArrow=block;fontSize=11;exitX=0;exitY=1;entryX=0.5;entryY=1;" edge="1" parent="1" source="eM" target="w4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1210" y="1245" />
+              <mxPoint x="660" y="1245" />
+              <mxPoint x="660" y="1120" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

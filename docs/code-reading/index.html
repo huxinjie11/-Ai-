@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>板端代码解析索引</title><style>
+:root{--ink:#23323f;--mut:#6b7c8a;--line:#e3e8ee;--accent:#0e8080;}
+*{box-sizing:border-box;}
+body{margin:0;background:#eef1f5;color:var(--ink);
+ font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;line-height:1.65;}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 26px 60px;}
+header.top{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;box-shadow:0 2px 10px rgba(20,40,60,.05);}
+h1{margin:0 0 6px;font-size:23px;word-break:break-all;}
+.path{color:var(--mut);font-size:13px;font-family:Consolas,monospace;word-break:break-all;}
+.badges{margin:12px 0 4px;display:flex;gap:10px;flex-wrap:wrap;}
+.badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700;color:#fff;}
+.badge.c{background:#2f6f9f;} .badge.h{background:#7a5aa6;}
+.badge.rel{background:#5a8f6b;}
+.role{margin-top:12px;background:#f3f8f8;border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0;font-size:14px;}
+.overview{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:18px 0;}
+.overview a{color:#1d5f7a;text-decoration:none;font-size:14px;margin-right:20px;}
+.overview a:hover{text-decoration:underline;}
+.toc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:16px 0;}
+.toc b{font-size:14px;} .toc ol{margin:8px 0 0;padding-left:22px;}
+.toc a{color:#1d5f7a;text-decoration:none;font-size:14px;} .toc a:hover{text-decoration:underline;}
+.part{border-top:3px dashed var(--line);margin-top:30px;padding-top:6px;}
+.part-head{margin:18px 0 10px;padding:13px 18px;border-radius:10px;background:#243441;color:#fff;font-size:16px;font-weight:700;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.part-head .fname{font-family:Consolas,monospace;}
+.part-head .ptag{font-size:12.5px;font-weight:400;color:#cdd8e0;}
+.part-head .badge{margin:0;}
+section.block{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:16px 0;box-shadow:0 1px 6px rgba(20,40,60,.04);}
+section.block h3{margin:0 0 2px;font-size:16px;}
+.meta{color:var(--mut);font-size:12px;font-family:Consolas,monospace;margin-bottom:10px;}
+table.code{border-collapse:collapse;width:100%;background:#f7f9fb;border:1px solid var(--line);border-radius:8px;overflow:hidden;}
+table.code td{padding:0 10px;font-family:Consolas,"Courier New",monospace;font-size:13px;white-space:pre-wrap;word-break:break-word;}
+td.ln{text-align:right;color:#9aa7b2;user-select:none;background:#eef2f6;border-right:1px solid var(--line);width:52px;vertical-align:top;}
+td.cd{color:#243441;}
+.note{margin-top:12px;background:#fff8e6;border:1px solid #ecd9a0;border-left:4px solid #d6b656;border-radius:0 8px 8px 0;padding:10px 14px;font-size:14px;}
+.note code{background:#eef2f5;padding:1px 6px;border-radius:5px;font-family:Consolas,monospace;font-size:12.5px;}
+.custom{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0;}
+.custom code{background:#eef2f5;padding:1px 6px;border-radius:5px;font-family:Consolas,monospace;}
+footer{color:var(--mut);font-size:12px;text-align:center;margin-top:26px;}
+body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;background:#eef1f5;margin:0;padding:30px;}.box{max-width:980px;margin:0 auto;background:#fff;border:1px solid #e3e8ee;border-radius:14px;padding:26px 30px;}h1{margin:0 0 18px;} ul{list-style:none;margin:0;padding:0;}li{padding:12px 6px;border-bottom:1px solid #eef1f4;display:flex;flex-wrap:wrap;align-items:center;gap:10px;}.t{width:24px;height:24px;border-radius:6;color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;}.t.c{background:#2f6f9f;}.t.h{background:#7a5aa6;}a{color:#1d5f7a;text-decoration:none;font-weight:600;font-family:Consolas,monospace;}.r{flex-basis:100%;color:#6b7c8a;font-size:13px;padding-left:34px;}</style></head><body><div class="box"><h1>板端代码解析索引（17 个模块）</h1><ul><li><span class="t h">H</span><span class="t c">C</span><a href="board.html">board</a><div class="r">板级初始化总装：引脚宏、XL9555/复位/LCD/按键/LED 初始化与音频外设装配。</div></li><li><span class="t c">C</span><a href="esp32_main.html">esp32_main</a><div class="r">程序入口：回调、TTS 播放任务、音频泵任务与 app_main 启动流程。</div></li><li><span class="t h">H</span><span class="t c">C</span><a href="ft6336u.html">ft6336u</a><div class="r">FT6336U 电容触摸实现：挂 I2C 设备、读 ID 检测、读取并解析单点坐标。</div></li><li><span class="t h">H</span><span class="t c">C</span><a href="i2c.html">i2c</a><div class="r">板载两条 I2C 总线的实现：配置表、幂等初始化与句柄获取。</div></li><li><span class="t h">H</span><span class="t c">C</span><a href="key.html">key</a><div class="r">BOOT 按键实现：GPIO 输入初始化与按下状态读取。</div></li><li><span class="t h">H</span><span class="t c">C</span><a href="led.html">led</a><div class="r">LED 实现：GPIO 初始化、LEDC PWM 配置、呼吸任务与常亮/熄灭控制。</div></li><li><span class="t h">H</span><span class="t c">C</span><a href="lvgl_port.html">lvgl_port</a><div class="r">LVGL 移植：心跳、刷新/触摸回调、显示与输入初始化、LVGL 任务。</div></li><li><span class="t h">H</span><span class="t c">C</span><a href="mcp_server.html">mcp_server</a><div class="r">板端 MCP Server 实现：工具表、JSON-RPC 分发（initialize/tools.list/tools.call）。</div></li><li><span class="t c">C</span><a href="my_font_16.html">my_font_16</a><div class="r">16px 中文字库（工具生成的点阵数据），无逻辑，仅作说明性解析。</div></li><li><span class="t h">H</span><span class="t c">C</span><a href="nocodec_audio.html">nocodec_audio</a><div class="r">无外置 codec 的音频实现：初始化喇叭/PDM 麦克风、PCM 读写与麦克风增益。</div></li><li><span class="t h">H</span><span class="t c">C</span><a href="spiffs.html">spiffs</a><div class="r">SPIFFS 文件系统实现：挂载/卸载、文件读写、存在判断与删除。</div></li><li><span class="t h">H</span><span class="t c">C</span><a href="st7789_i80.html">st7789_i80</a><div class="r">ST7789 屏（Intel8080 接口）驱动实现：建总线/IO/面板、初始化、刷屏、背光。</div></li><li><span class="t h">H</span><span class="t c">C</span><a href="ui_main.html">ui_main</a><div class="r">UI 实现：笑脸表情与动画、字幕控件、UTF-8 解码与字形过滤。</div></li><li><span class="t h">H</span><span class="t c">C</span><a href="websocket_client.html">websocket_client</a><div class="r">WebSocket 客户端实现：事件回调、分片重组、重连看门狗与收发接口。</div></li><li><span class="t h">H</span><span class="t c">C</span><a href="wifi_manager.html">wifi_manager</a><div class="r">WiFi STA 管理实现：事件处理、初始化、连接、自动重连与状态查询。</div></li><li><span class="t h">H</span><span class="t c">C</span><a href="xiaozhi.html">xiaozhi</a><div class="r">小智会话协议实现：hello 握手、JSON 消息分发、会话状态与各类业务消息发送。</div></li><li><span class="t h">H</span><span class="t c">C</span><a href="xl9555.html">xl9555</a><div class="r">XL9555 IO 扩展芯片实现：I2C 挂载、寄存器/引脚读写、方向配置与按键扫描。</div></li></ul></div></body></html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>key</title><style>
+:root{--ink:#23323f;--mut:#6b7c8a;--line:#e3e8ee;--accent:#0e8080;}
+*{box-sizing:border-box;}
+body{margin:0;background:#eef1f5;color:var(--ink);
+ font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;line-height:1.65;}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 26px 60px;}
+header.top{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;box-shadow:0 2px 10px rgba(20,40,60,.05);}
+h1{margin:0 0 6px;font-size:23px;word-break:break-all;}
+.path{color:var(--mut);font-size:13px;font-family:Consolas,monospace;word-break:break-all;}
+.badges{margin:12px 0 4px;display:flex;gap:10px;flex-wrap:wrap;}
+.badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700;color:#fff;}
+.badge.c{background:#2f6f9f;} .badge.h{background:#7a5aa6;}
+.badge.rel{background:#5a8f6b;}
+.role{margin-top:12px;background:#f3f8f8;border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0;font-size:14px;}
+.overview{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:18px 0;}
+.overview a{color:#1d5f7a;text-decoration:none;font-size:14px;margin-right:20px;}
+.overview a:hover{text-decoration:underline;}
+.toc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:16px 0;}
+.toc b{font-size:14px;} .toc ol{margin:8px 0 0;padding-left:22px;}
+.toc a{color:#1d5f7a;text-decoration:none;font-size:14px;} .toc a:hover{text-decoration:underline;}
+.part{border-top:3px dashed var(--line);margin-top:30px;padding-top:6px;}
+.part-head{margin:18px 0 10px;padding:13px 18px;border-radius:10px;background:#243441;color:#fff;font-size:16px;font-weight:700;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.part-head .fname{font-family:Consolas,monospace;}
+.part-head .ptag{font-size:12.5px;font-weight:400;color:#cdd8e0;}
+.part-head .badge{margin:0;}
+section.block{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:16px 0;box-shadow:0 1px 6px rgba(20,40,60,.04);}
+section.block h3{margin:0 0 2px;font-size:16px;}
+.meta{color:var(--mut);font-size:12px;font-family:Consolas,monospace;margin-bottom:10px;}
+table.code{border-collapse:collapse;width:100%;background:#f7f9fb;border:1px solid var(--line);border-radius:8px;overflow:hidden;}
+table.code td{padding:0 10px;font-family:Consolas,"Courier New",monospace;font-size:13px;white-space:pre-wrap;word-break:break-word;}
+td.ln{text-align:right;color:#9aa7b2;user-select:none;background:#eef2f6;border-right:1px solid var(--line);width:52px;vertical-align:top;}
+td.cd{color:#243441;}
+.note{margin-top:12px;background:#fff8e6;border:1px solid #ecd9a0;border-left:4px solid #d6b656;border-radius:0 8px 8px 0;padding:10px 14px;font-size:14px;}
+.note code{background:#eef2f5;padding:1px 6px;border-radius:5px;font-family:Consolas,monospace;font-size:12.5px;}
+.custom{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0;}
+.custom code{background:#eef2f5;padding:1px 6px;border-radius:5px;font-family:Consolas,monospace;}
+footer{color:var(--mut);font-size:12px;text-align:center;margin-top:26px;}
+</style></head><body><div class="wrap"><header class="top"><h1>key</h1><div class="path">包含文件：key.h / key.c</div><div class="badges"><span class="badge rel">BSP / KEY</span> <span class="badge h">.h 接口</span> <span class="badge c">.c 实现</span></div></header><div class="overview"><b>本页阅读顺序</b><div style="margin-top:6px"><a href="#part-h">① 先看 .h 接口</a><a href="#part-c">② 再看 .c 实现</a></div></div><div class="part"><div class="part-head" id="part-h"><span class="badge h">.h</span><span class="fname">key.h</span><span class="ptag">头文件 · 声明对外接口（先读）</span></div><div class="role">本文件<b>声明按键引脚宏和两个函数原型</b>，不包含实现。</div><div class="toc"><b>本部分代码导航</b><ol><li><a href="#h-b0">引脚宏与函数声明</a></li></ol></div><section class="block" id="h-b0"><h3>引脚宏与函数声明</h3><div class="meta">key.h · 行 6–9</div><table class="code"><tbody><tr><td class="ln">6</td><td class="cd">#define KEY_BOOT_PIN GPIO_NUM_0</td></tr><tr><td class="ln">7</td><td class="cd"></td></tr><tr><td class="ln">8</td><td class="cd">void key_init(void);</td></tr><tr><td class="ln">9</td><td class="cd">bool get_key_state(void);</td></tr></tbody></table><div class="note"><b>解析：</b><code>KEY_BOOT_PIN=GPIO_NUM_0</code>（BOOT 键），并声明初始化和读状态函数。</div></section></div><div class="part"><div class="part-head" id="part-c"><span class="badge c">.c</span><span class="fname">key.c</span><span class="ptag">源文件 · 具体功能实现（后读）</span></div><div class="role">本文件是<b>板载 BOOT 按键的实现</b>，把对应 GPIO 配成上拉输入，并提供读取按键是否按下的函数。</div><div class="toc"><b>本部分代码导航</b><ol><li><a href="#c-b0">key_init 按键初始化</a></li><li><a href="#c-b1">get_key_state 读取状态</a></li></ol></div><section class="block" id="c-b0"><h3>key_init 按键初始化</h3><div class="meta">key.c · 行 6–17</div><table class="code"><tbody><tr><td class="ln">6</td><td class="cd">void key_init(void)</td></tr><tr><td class="ln">7</td><td class="cd">{</td></tr><tr><td class="ln">8</td><td class="cd">    /*1. gpio管脚配置 */</td></tr><tr><td class="ln">9</td><td class="cd">    gpio_config_t key_conf = {</td></tr><tr><td class="ln">10</td><td class="cd">        .pin_bit_mask = (1ULL &lt;&lt; KEY_BOOT_PIN),</td></tr><tr><td class="ln">11</td><td class="cd">        .mode = GPIO_MODE_INPUT,</td></tr><tr><td class="ln">12</td><td class="cd">        .pull_up_en = GPIO_PULLUP_ENABLE,</td></tr><tr><td class="ln">13</td><td class="cd">        .pull_down_en = GPIO_PULLDOWN_DISABLE,</td></tr><tr><td class="ln">14</td><td class="cd">        .intr_type = GPIO_INTR_DISABLE,</td></tr><tr><td class="ln">15</td><td class="cd">    };</td></tr><tr><td class="ln">16</td><td class="cd">    gpio_config(&amp;key_conf);</td></tr><tr><td class="ln">17</td><td class="cd">}</td></tr></tbody></table><div class="note"><b>解析：</b>用 <code>gpio_config_t</code> 把按键引脚设为输入、使能内部上拉、关闭中断。<code>1ULL << 引脚</code> 生成引脚位掩码。</div></section><section class="block" id="c-b1"><h3>get_key_state 读取状态</h3><div class="meta">key.c · 行 23–26</div><table class="code"><tbody><tr><td class="ln">23</td><td class="cd">bool get_key_state(void)</td></tr><tr><td class="ln">24</td><td class="cd">{</td></tr><tr><td class="ln">25</td><td class="cd">    return gpio_get_level(KEY_BOOT_PIN) == 0;</td></tr><tr><td class="ln">26</td><td class="cd">}</td></tr></tbody></table><div class="note"><b>解析：</b>上拉输入下，按下时引脚被拉到低电平，所以 <code>电平==0</code> 即按下返回 true，松开返回 false。</div></section></div><footer>由 esp32_xiaozhi 代码解析自动生成 · 行号与源文件一致</footer></div></body></html>
